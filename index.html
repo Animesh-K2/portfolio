@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animesh Kiran Keshari — Software Engineer</title>
+<meta name="description" content="Animesh Kiran Keshari — Software Engineer focused on applied AI/ML. Builder of AutoCorrect AI and deep learning pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1420;
+    --surface: #171D2C;
+    --surface-2: #1D2536;
+    --border: #2A3345;
+    --text: #E7E9EE;
+    --text-muted: #8B93A7;
+    --gold: #E8B04B;
+    --teal: #6FE3C4;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --maxw: 960px;
+  }
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; text-decoration: none; }
+  ::selection{ background: var(--gold); color: #12151C; }
+
+  .wrap{ max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* subtle grid backdrop */
+  .grid-bg{
+    position: fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  header.nav{
+    position: sticky; top:0; z-index:50;
+    background: rgba(15,20,32,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner{
+    max-width: var(--maxw); margin:0 auto; padding: 16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-mono{
+    font-family: var(--font-mono); font-size: 13px; color: var(--teal);
+  }
+  .nav-links{ display:flex; gap: 28px; font-size: 14px; color: var(--text-muted); }
+  .nav-links a:hover{ color: var(--text); }
+  @media (max-width: 640px){ .nav-links{ gap: 16px; font-size: 13px; } }
+
+  /* HERO */
+  .hero{ padding: 96px 0 72px; }
+  .eyebrow{
+    font-family: var(--font-mono); font-size: 13px; color: var(--gold);
+    display:flex; align-items:center; gap:8px; margin-bottom: 20px;
+  }
+  .eyebrow::before{ content:"›"; color: var(--teal); }
+  h1.name{
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+  .tagline{
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    color: var(--text-muted);
+    max-width: 620px;
+    margin-bottom: 36px;
+  }
+  .tagline b{ color: var(--text); font-weight: 600; }
+  .hero-ctas{ display:flex; gap: 14px; flex-wrap: wrap; }
+  .btn{
+    font-family: var(--font-mono); font-size: 13.5px;
+    padding: 12px 20px; border-radius: 6px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: transform .15s ease, border-color .15s ease;
+    border: 1px solid var(--border);
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn.primary{ background: var(--gold); color: #12151C; font-weight:600; border-color: var(--gold); }
+  .btn.ghost{ color: var(--text); }
+  .btn.ghost:hover{ border-color: var(--teal); color: var(--teal); }
+
+  /* SECTION HEADERS */
+  section{ padding: 64px 0; border-top: 1px solid var(--border); }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom: 36px; }
+  .sec-num{ font-family: var(--font-mono); color: var(--text-muted); font-size: 14px; }
+  h2{ font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 600; }
+
+  /* ABOUT */
+  .about-text{ color: var(--text-muted); max-width: 680px; font-size: 1.02rem; }
+  .about-text p{ margin-bottom: 16px; }
+  .about-text b{ color: var(--text); font-weight: 600; }
+
+  /* EXPERIENCE — build log */
+  .log{ position: relative; padding-left: 28px; }
+  .log::before{
+    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px;
+    background: var(--border);
+  }
+  .log-item{ position: relative; padding-bottom: 34px; }
+  .log-item:last-child{ padding-bottom: 0; }
+  .log-item::before{
+    content:""; position:absolute; left:-28px; top:6px; width:9px; height:9px;
+    border-radius:50%; background: var(--teal); box-shadow: 0 0 0 4px rgba(111,227,196,0.12);
+  }
+  .log-date{ font-family: var(--font-mono); font-size: 12.5px; color: var(--gold); margin-bottom: 6px; display:block; }
+  .log-role{ font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin-bottom: 2px; }
+  .log-org{ color: var(--text-muted); font-size: 0.92rem; margin-bottom: 10px; }
+  .log-item ul{ list-style: none; color: var(--text-muted); font-size: 0.95rem; }
+  .log-item li{ position: relative; padding-left: 18px; margin-bottom: 6px; }
+  .log-item li::before{ content:"—"; position:absolute; left:0; color: var(--border); }
+
+  /* PROJECTS */
+  .project-card{
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 28px; margin-bottom: 22px;
+  }
+  .project-card.featured{ border-color: rgba(232,176,75,0.35); }
+  .project-top{ display:flex; justify-content: space-between; align-items:flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 14px;}
+  .project-title{ font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+  .project-links{ display:flex; gap:10px; }
+  .project-links a{
+    font-family: var(--font-mono); font-size: 12px; color: var(--teal);
+    border: 1px solid var(--border); padding: 6px 12px; border-radius: 5px;
+  }
+  .project-links a:hover{ border-color: var(--teal); }
+  .project-desc{ color: var(--text-muted); margin-bottom: 16px; font-size: 0.96rem; }
+  .feature-list{ list-style:none; margin-bottom: 16px; }
+  .feature-list li{ font-size: 0.9rem; color: var(--text-muted); padding-left: 20px; position:relative; margin-bottom: 6px; }
+  .feature-list li::before{ content:"→"; position:absolute; left:0; color: var(--gold); }
+  .tags{ display:flex; flex-wrap:wrap; gap: 8px; }
+  .tag{
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted);
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 4px;
+  }
+
+  /* terminal mockup — signature element */
+  .terminal{
+    background: #0B0E16; border: 1px solid var(--border); border-radius: 8px;
+    overflow:hidden; margin-bottom: 20px; font-family: var(--font-mono); font-size: 12.5px;
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px; padding: 10px 14px;
+    background: var(--surface-2); border-bottom: 1px solid var(--border);
+  }
+  .dot{ width:9px; height:9px; border-radius:50%; }
+  .dot.r{ background:#E5645C; } .dot.y{ background:#E5B95C; } .dot.g{ background:#61C554; }
+  .terminal-file{ margin-left: 10px; color: var(--text-muted); font-size: 11.5px; }
+  .terminal-body{ padding: 16px 18px; color: var(--text-muted); }
+  .terminal-body .k{ color: var(--teal); }
+  .terminal-body .s{ color: var(--gold); }
+  .terminal-body .c{ color: #5C6577; }
+  .terminal-body div{ margin-bottom: 4px; white-space: pre; }
+
+  /* CERTS */
+  .cert-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px; }
+  .cert{
+    border: 1px solid var(--border); border-radius: 8px; padding: 18px;
+    background: var(--surface);
+  }
+  .cert-name{ font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+  .cert-org{ font-size: 0.85rem; color: var(--text-muted); }
+  .cert-date{ font-family: var(--font-mono); font-size: 11px; color: var(--gold); margin-top: 8px; display:block; }
+
+  /* SKILLS */
+  .skill-groups{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 24px; }
+  .skill-group-title{ font-family: var(--font-mono); font-size: 12px; color: var(--teal); margin-bottom: 12px; letter-spacing: 0.03em; }
+  .skill-list{ display:flex; flex-wrap:wrap; gap: 8px; }
+  .skill-pill{
+    font-size: 0.85rem; padding: 6px 12px; border-radius: 20px;
+    border: 1px solid var(--border); color: var(--text-muted);
+  }
+
+  /* CONTACT / FOOTER */
+  footer{ padding: 64px 0 48px; border-top: 1px solid var(--border); }
+  .contact-title{ font-family: var(--font-display); font-size: clamp(1.8rem,4vw,2.6rem); font-weight:700; margin-bottom: 16px; }
+  .contact-sub{ color: var(--text-muted); max-width: 520px; margin-bottom: 32px; }
+  .contact-links{ display:flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color: var(--text-muted); font-size: 0.85rem; font-family: var(--font-mono); }
+
+  @media (max-width: 640px){
+    .hero{ padding: 64px 0 48px; }
+    section{ padding: 48px 0; }
+    .project-card{ padding: 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    .btn{ transition:none; }
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <span class="nav-mono">ak2 <span style="color:var(--text-muted)">/</span> portfolio</span>
+    <nav class="nav-links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="eyebrow">B.TECH CS (AI &amp; ML) · CLASS OF 2027 · BHUBANESWAR, INDIA</div>
+    <h1 class="name">Animesh Kiran Keshari</h1>
+    <p class="tagline">
+      I'm a software engineering student who builds <b>working AI tools</b>, not just demos —
+      from a browser-based writing assistant powered by an LLM I integrated myself, to deep
+      learning pipelines trained end-to-end in Python.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn ghost" href="https://github.com/Animesh-K2" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/animesh-kiran-keshari-76744a292/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><span class="sec-num">01</span><h2>About</h2></div>
+    <div class="about-text">
+      <p>
+        I'm currently pursuing a <b>B.Tech in Computer Science (AI &amp; Machine Learning)</b> at
+        C.V. Raman Global University, Bhubaneswar. My focus is applied AI — taking language models
+        and deep learning techniques and turning them into things people can actually run and use,
+        not just notebooks.
+      </p>
+      <p>
+        My most recent project, <b>AutoCorrect AI</b>, is a real-time writing assistant I built from
+        scratch with vanilla JavaScript and a hand-written diff algorithm, wired up to an LLM API.
+        Alongside that, I've worked on deep learning pipelines for text classification, object
+        detection, and landmark detection during an AI internship, and started my dev journey
+        building and customizing client websites.
+      </p>
+      <p>
+        I like owning a problem end-to-end: writing the code, debugging the integration, and
+        shipping something that actually works — then explaining clearly what I learned doing it.
+      </p>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Experience</h2></div>
+    <div class="log">
+      <div class="log-item">
+        <span class="log-date">APR — JUN 2026</span>
+        <div class="log-role">AI Intern</div>
+        <div class="log-org">Fox Trading, in association with 1Stop.ai</div>
+        <ul>
+          <li>Built three end-to-end deep learning pipelines in Python and TensorFlow: text classification, object detection, and landmark detection</li>
+          <li>Applied transfer learning to adapt pretrained models to each task</li>
+          <li>Got hands-on experience taking a model from training to a working pipeline</li>
+        </ul>
+      </div>
+      <div class="log-item">
+        <span class="log-date">APR — MAY 2026</span>
+        <div class="log-role">AI Intern</div>
+        <div class="log-org">Pinnacle Labs (4-week virtual internship)</div>
+        <ul>
+          <li>Designed and shipped <b style="color:var(--text)">AutoCorrect AI</b> from scratch — a real-time writing analysis tool</li>
+          <li>Integrated an LLM API (Groq / Llama 3.3 70B) for grammar, style, and fluency scoring</li>
+          <li>Wrote a custom LCS-based diff algorithm for word-by-word change tracking</li>
+        </ul>
+      </div>
+      <div class="log-item">
+        <span class="log-date">MAY — JUL 2024</span>
+        <div class="log-role">Website Development Intern</div>
+        <div class="log-org">LAYC Education Pvt. Ltd.</div>
+        <ul>
+          <li>Designed and developed client websites, translating specs into working sites</li>
+          <li>Customized templates and features in collaboration with senior developers</li>
+          <li>Contributed ideas in team meetings to improve site functionality and UX</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Projects</h2></div>
+
+    <div class="project-card featured">
+      <div class="project-top">
+        <div class="project-title">AutoCorrect AI</div>
+        <div class="project-links">
+          <a href="https://github.com/Animesh-K2" target="_blank" rel="noopener">Code ↗</a>
+        </div>
+      </div>
+      <p class="project-desc">
+        A browser-based writing assistant that analyzes text in real time and grades it out of 100 —
+        built with zero frameworks and zero backend.
+      </p>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="terminal-file">autocorrect-ai / app.js</span>
+        </div>
+        <div class="terminal-body">
+<div><span class="c">// score writing quality, 0–100, no backend required</span></div>
+<div><span class="k">const</span> score = <span class="k">await</span> analyze(text, { mode: <span class="s">"Academic"</span> });</div>
+<div><span class="k">const</span> diff  = lcsDiff(original, corrected); <span class="c">// hand-written</span></div>
+<div>render(score, diff); <span class="c">// runs entirely in the browser</span></div>
+        </div>
+      </div>
+
+      <ul class="feature-list">
+        <li>Real-time analysis with quality scoring (0–100)</li>
+        <li>Four writing modes: Standard, Professional, Academic, Casual</li>
+        <li>Word-by-word diff highlighting via a custom LCS algorithm</li>
+        <li>Accept/dismiss corrections individually or apply all at once</li>
+        <li>API key and settings persisted with localStorage — no server needed</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">Groq API · Llama 3.3 70B</span>
+        <span class="tag">Diff Algorithms</span>
+        <span class="tag">Prompt Engineering</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-title">Applied Deep Learning Suite</div>
+      </div>
+      <p class="project-desc">
+        Three end-to-end computer vision &amp; NLP pipelines built during an AI internship at Fox Trading,
+        covering training, evaluation, and inference with TensorFlow.
+      </p>
+      <ul class="feature-list">
+        <li>Text classification model trained on labeled data</li>
+        <li>Object detection pipeline using transfer learning</li>
+        <li>Landmark detection system</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">TensorFlow</span>
+        <span class="tag">Transfer Learning</span>
+        <span class="tag">Deep Learning</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-title">Client Websites — Wix Development</div>
+      </div>
+      <p class="project-desc">
+        Designed and customized client-facing websites during a web development internship,
+        working from specs to shipped sites with a senior dev team.
+      </p>
+      <div class="tags">
+        <span class="tag">Wix</span>
+        <span class="tag">Web Design</span>
+        <span class="tag">UX</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Certifications</h2></div>
+    <div class="cert-grid">
+      <div class="cert">
+        <div class="cert-name">Microsoft Certified: Azure AI Fundamentals</div>
+        <div class="cert-org">Microsoft</div>
+        <span class="cert-date">JUN 2026</span>
+      </div>
+      <div class="cert">
+        <div class="cert-name">AI Program — Certificate of Participation</div>
+        <div class="cert-org">Kshitij, IIT Kharagpur (with 1Stop.ai)</div>
+        <span class="cert-date">APR – JUN 2026</span>
+      </div>
+      <div class="cert">
+        <div class="cert-name">Cloud Platform Job Simulation</div>
+        <div class="cert-org">Verizon, via Forage</div>
+        <span class="cert-date">AUG 2024</span>
+      </div>
+      <div class="cert">
+        <div class="cert-name">Developer &amp; Technology Job Simulation</div>
+        <div class="cert-org">Accenture UK, via Forage</div>
+        <span class="cert-date">AUG 2024</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Skills</h2></div>
+    <div class="skill-groups">
+      <div>
+        <div class="skill-group-title">LANGUAGES</div>
+        <div class="skill-list">
+          <span class="skill-pill">Java</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">C</span>
+          <span class="skill-pill">JavaScript</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">AI / ML</div>
+        <div class="skill-list">
+          <span class="skill-pill">TensorFlow</span>
+          <span class="skill-pill">Deep Learning</span>
+          <span class="skill-pill">Transfer Learning</span>
+          <span class="skill-pill">LLM APIs (Groq, Gemini)</span>
+          <span class="skill-pill">Prompt Engineering</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">WEB &amp; TOOLS</div>
+        <div class="skill-list">
+          <span class="skill-pill">HTML/CSS</span>
+          <span class="skill-pill">Wix</span>
+          <span class="skill-pill">Git &amp; GitHub</span>
+          <span class="skill-pill">Figma</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">FOUNDATIONS</div>
+        <div class="skill-list">
+          <span class="skill-pill">Data Structures</span>
+          <span class="skill-pill">OOP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-title">Let's talk.</div>
+    <p class="contact-sub">
+      I'm looking for SWE internship and new-grad opportunities where I can keep building
+      real, applied AI tools. Reach out — I'll get back to you.
+    </p>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:animeshk2official@gmail.com">Email Me</a>
+      <a class="btn ghost" href="https://github.com/Animesh-K2" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/animesh-kiran-keshari-76744a292/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Animesh Kiran Keshari</span>
+      <span>Bhubaneswar, India</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
